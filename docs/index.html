@@ -39,18 +39,36 @@
           </div>
           <p class="compatibility">macOS 14 or later <span>·</span> Swift + AppKit <span>·</span> No account or cloud service</p>
         </div>
-        <div class="query-sample" aria-label="Example SQL query">
-          <div class="sample-heading"><span>QUERY DOCUMENT</span><span>customer-audit.sql</span></div>
-          <pre><code><span class="sql-keyword">SELECT</span>
-  c.id,
-  c.email,
-  <span class="sql-keyword">COUNT</span>(o.id) <span class="sql-keyword">AS</span> order_count
-<span class="sql-keyword">FROM</span> customers c
-<span class="sql-keyword">LEFT JOIN</span> orders o <span class="sql-keyword">ON</span> o.customer_id = c.id
-<span class="sql-keyword">WHERE</span> c.created_at &gt; <span class="sql-string">'2026-01-01'</span>
-<span class="sql-keyword">GROUP BY</span> c.id, c.email
-<span class="sql-keyword">ORDER BY</span> order_count <span class="sql-keyword">DESC</span>;</code></pre>
-          <div class="sample-footer"><span><i></i> Production · customer_db</span><span>⌘ Return to run</span></div>
+        <div class="workspace-demo">
+        <div class="query-sample" role="img" aria-label="Animated HTML recreation of the Telemetree app workspace, with example saved queries, results, an error, and the destructive-query authentication prompt">
+          <div class="app-titlebar"><span class="app-mark" aria-hidden="true">▰</span><strong>Telemetree</strong><span class="window-controls" aria-hidden="true">−　□　×</span></div>
+          <div class="workspace" aria-live="off">
+            <aside class="workspace-sidebar">
+              <div class="workspace-search"><span aria-hidden="true">⌕</span> Search Everywhere</div>
+              <p class="sidebar-label">Connections</p>
+              <div class="connection-name"><span aria-hidden="true">▾</span> <span class="connection-label">Zion · staging</span> <i></i></div>
+              <ul class="table-list"><li>▦ &nbsp; operatives</li><li>▦ &nbsp; missions</li><li>▦ &nbsp; access_logs</li><li>▦ &nbsp; comms</li></ul>
+              <p class="sidebar-label queries-label">Queries</p>
+              <ul class="query-list"><li>▤ &nbsp; Mission activity</li><li class="selected">▤ &nbsp; Operator directory</li><li>▤ &nbsp; Dormant accounts</li></ul>
+            </aside>
+            <div class="workspace-main">
+              <div class="workspace-tabs"><span class="active-tab"><span class="active-query-label">Operator directory</span> <b>×</b></span><span>Untitled Query <b>×</b></span></div>
+              <div class="workspace-toolbar"><strong class="workspace-title">Operator directory — Zion · staging</strong><span class="toolbar-actions"><b>Structure</b><b>Format</b><b class="run-button"><i aria-hidden="true">▶</i> Run</b></span></div>
+              <div class="editor"><code class="query-code"><span>SELECT</span> codename, team, last_seen <span>FROM</span> operatives <span>WHERE</span> status = <em>'active'</em> <span>ORDER BY</span> last_seen <span>DESC</span>;</code></div>
+              <div class="results-toolbar"><span class="result-count">5 row(s)</span><span><b>Export JSON</b><b>Export CSV</b><b>Copy Results</b></span></div>
+              <div class="results-table-wrap"><table class="results-table"><thead><tr><th>codename</th><th>team</th><th>last_seen</th></tr></thead><tbody><tr><td>Neo</td><td>Operators</td><td>09:42:18</td></tr><tr><td>Trinity</td><td>Operators</td><td>09:40:03</td></tr><tr><td>Morpheus</td><td>Command</td><td>09:36:51</td></tr><tr><td>Switch</td><td>Operators</td><td>09:31:27</td></tr><tr><td>Apoc</td><td>Operators</td><td>09:22:09</td></tr></tbody></table></div>
+              <div class="query-message" hidden></div>
+              <div class="workspace-status"><span><span class="status-connection">Zion · staging</span>&nbsp; · &nbsp;<strong class="status-database">zion_archive</strong>&nbsp; · &nbsp;<span class="status-state">Connected</span></span><span>Last query&nbsp; <span class="query-time">0.006</span> s</span></div>
+              <div class="auth-overlay" hidden><div class="auth-sheet"><span class="auth-fingerprint" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 8c-8 0-14 6-14 14m28 0c0-8-6-14-14-14m-9 16c0-5 4-9 9-9s9 4 9 9m-18 2c0 8-2 12-4 15m13-14c0 9-1 15-3 19m10-18c0 6 1 11 3 15m3-14c0 4 1 8 3 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><strong>Authentication required</strong><p>Telemetree needs your approval before running this DELETE query.</p><span class="auth-option">Use Touch ID</span><span class="auth-option secondary-option">Use password</span></div></div>
+              <div class="search-overlay" hidden><div class="search-dialog"><div class="search-field"><span aria-hidden="true">⌕</span> <strong>mission</strong><kbd>ESC</kbd></div><p>TABLES</p><div>▦ &nbsp; missions <small>zion_archive</small></div><p>SAVED QUERIES</p><div class="search-selected">▤ &nbsp; Mission activity <small>Operator directory.sql</small></div><div>▤ &nbsp; Mission brief <small>Saved query</small></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-controls" aria-label="Interactive workspace preview controls">
+          <div class="demo-state"><span class="demo-counter">01 / 05</span><span class="demo-state-name">Saved query · Operator directory</span></div>
+          <div class="demo-buttons"><button class="demo-prev" type="button" aria-label="Show previous app state">←</button><button class="demo-auto" type="button" aria-label="Pause automatic preview">Pause</button><button class="demo-next" type="button" aria-label="Show next app state">→</button></div>
+        </div>
+        <p class="demo-note">Illustrative sample data · HTML recreation of the Telemetree workspace</p>
         </div>
       </div>
     </header>
@@ -165,5 +183,6 @@ brew install --cask telemetree</code></pre>
 
   <footer><div class="wrap footer-inner"><p>Telemetree · Swift + AppKit · macOS 14+</p><div class="footer-links"><a href="https://github.com/felipepkgs/telemetree">GitHub</a><a href="https://github.com/felipepkgs/telemetree/blob/master/README.md">README</a><a href="https://github.com/felipepkgs/telemetree/blob/master/SPEC.md">Project spec</a></div><p class="credits">Type: Geist / Geist Mono · Icons: Icons8</p></div></footer>
   <script src="assets/carousel.js" defer></script>
+  <script src="assets/app-preview.js" defer></script>
 </body>
 </html>
